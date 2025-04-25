@@ -1,10 +1,11 @@
-### Intro
+### Stream Manager
+
+`StreamManager` will hold dictionary of `Type` to `StreamSO`. Each stream will be registered by the instance type, allowing for only one of type to be registered at any point. This still allows multiple SO of the same type to exist in the project folder, this allows us to handle these 2 scenarios: (1) when we need to fully separate tests from game (1) if we need each level to have it's own LevelStream asset to ensure level data containment.
+
+### Streams
 
 `StreamSO` (ScriptableObject) is in the context of dependencyInjection frameworks the data container. 
 
-`StreamManager` will hold dictionary of types to Streams. Each stream will be registered by the instance type, allowing for only one of type to be registered at any point. This still allows multiple SO of the same type to exist in the project folder, this benefits in two cases. (1) If we needed to fully separate tests from game. (2) If we needed each level to have it's own LevelStream asset to ensure level data containment.
-
-### Streams
 1. `DynamicStream`
     - No separation between binding and resolve phases (runtime volatility)
 2. `ManagedStream`
